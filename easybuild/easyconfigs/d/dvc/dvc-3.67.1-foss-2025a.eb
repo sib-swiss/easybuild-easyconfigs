@@ -21,7 +21,7 @@ toolchain = {'name': 'foss', 'version': '2025a'}
 builddependencies = [
     ('binutils', '2.42'),
     ('hatchling', '1.27.0'),
-    ('setuptools', '80.9.0'),  # dulwich & cffi sdists need setuptools >= 77
+    ('setuptools', '80.9.0'),  # dulwich sdists needs setuptools >= 77
 ]
 
 dependencies = [
@@ -55,13 +55,8 @@ exts_list = [
         'preinstallopts': 'PURE=1 ',
         'checksums': ['c9f4748bbcca56fb57458c71c0d30e2351ac15e0583d428c739c09228be68f05'],
     }),
-    ('cffi', '2.1.1', {
-        # trove-classifiers 2025.2.18.16 (from hatchling) doesn't know cffi's newer classifiers
-        'preinstallopts': "sed -i '/^classifiers = \\[/,/^\\]/d' pyproject.toml && ",
-        'checksums': ['dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be'],
-    }),
-    ('pygit2', '1.19.3', {
-        'checksums': ['a543e6d4ebb43825564935758dc234e770016fed673b84370d46ae9580558831'],
+    ('pygit2', '1.18.2', {
+        'checksums': ['eca87e0662c965715b7f13491d5e858df2c0908341dee9bde2bc03268e460f55'],
     }),
     ('funcy', '2.0', {
         'checksums': ['3963315d59d41c6f30c04bc910e10ab50a3ac4a225868bfa96feed133df075cb'],
