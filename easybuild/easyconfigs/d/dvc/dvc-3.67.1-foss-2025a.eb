@@ -21,6 +21,7 @@ toolchain = {'name': 'foss', 'version': '2025a'}
 builddependencies = [
     ('binutils', '2.42'),
     ('hatchling', '1.27.0'),
+    ('setuptools', '80.9.0'),  # dulwich & cffi sdists need setuptools >= 77
 ]
 
 dependencies = [
@@ -49,13 +50,15 @@ dependencies = [
 ]
 
 exts_list = [
-    ('dulwich', '0.24.3', {
-        'source_tmpl': 'dulwich-%(version)s-cp313-cp313-manylinux_2_28_x86_64.whl',
-        'checksums': ['0c16dba3343bd20d85e4590056a9be5d5fb424ea824734be88dbf3ca3f7178b0'],
+    ('dulwich', '0.24.8', {
+        # skip the optional Rust extensions
+        'preinstallopts': 'PURE=1 ',
+        'checksums': ['c9f4748bbcca56fb57458c71c0d30e2351ac15e0583d428c739c09228be68f05'],
     }),
     ('cffi', '2.1.1', {
-        'source_tmpl': 'cffi-%(version)s-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl',
-        'checksums': ['a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2'],
+        # trove-classifiers 2025.2.18.16 (from hatchling) doesn't know cffi's newer classifiers
+        'preinstallopts': "sed -i '/^classifiers = \\[/,/^\\]/d' pyproject.toml && ",
+        'checksums': ['dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be'],
     }),
     ('pygit2', '1.19.3', {
         'checksums': ['a543e6d4ebb43825564935758dc234e770016fed673b84370d46ae9580558831'],
